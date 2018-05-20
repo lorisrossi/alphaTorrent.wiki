@@ -62,4 +62,14 @@ A message can be one of the following:
 
 - **bitfield:** the payload is the bitfield of the peer. The high bit in the first byte corresponds to piece index 0. Spare bits at the end are set to zero. 
 
-- **request:** this message is used to asks for a block of data. The payload takes the form of `<index><begin><length>`. _index_ corresponds to piece index, _begin_ corresponds to the byte offset within the piece, and _length_ is the length of the requested block of data. A client could drop the connection if _length_ is too large, so in our client we put a limit of 2^14 (16KB) length.
+- **request:** this message is used to asks for a block of data. The payload takes the form of `<index><begin><length>`. _index_ corresponds to piece index, _begin_ corresponds to the byte offset within the piece, and _length_ is the length of the requested block of data. A client could drop the connection if _length_ is too large, so in our client we put a limit of 2^14 (16KB) block length.
+
+- **piece:** this message contains a block of data. It is the response to a _request_ message. The payload takes the form of `<index><begin><block>`, where _index_ is the piece index, _begin_ is the byte offset within the piece, and _block_ is the block of data.
+_block_ has not a fixed length, it is possible to calculate it by using `<length prefix>` of the message with the following formula:
+```
+block_length = <length prefix> - 9
+```
+
+- **cancel:** this message is used to cancel block requests. It has the same payload of a _request_ message. This can be used when a client asks for the same block of data to multiple peers, and when it receives the first response it sends a _cancel_ message to the other peers.
+
+- **port:** this is used by some clients to update a local routing table, in the case [DHT trackers](http://www.bittorrent.org/beps/bep_0005.html) are supported. This client does not support this feature, but it can read a _port_ message only to keep the socket buffer clean.
