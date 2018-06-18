@@ -28,11 +28,6 @@ Before making requests to trackers, the client calculate the _bitfield_. Bitfiel
 In the metainfo file there are the SHA1 hash values of all the pieces. Once the client download a piece completely, it compares the SHA1 hash value with the one of the metainfo file, and if they are equal the corrisponding bit in the bitfield is set to 1.
 
 
-**Peers extraction**
-
-[work in progress]
-
-
 **Peer wire protocol**
 
 For each peer in the peer list extracted from trackers, a new thread is spawn and begin the peer wire protocol.
