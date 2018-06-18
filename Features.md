@@ -3,7 +3,7 @@
 - Multi file torrents download ❌
 - Multi file torrents seeding ❌
 - Trackers HTTP ✅
-- Trackers UDP ❌
+- Trackers UDP ✅
 
 
 ### Comments
